@@ -10,14 +10,13 @@
 const MARKER_START = "<<<PONYTAIL_START>>>";
 const MARKER_END = "<<<PONYTAIL_END>>>";
 const LEVEL_ENV_KEY = "PONYTAIL_LEVEL";
-const LEVELS = ["lite", "full", "ultra"];
+const LEVELS = ["lite", "full", "ultra", "off"];
 
 let skillText = null;
 
 function getLevel() {
   const raw = typeof getEnv === "function" ? getEnv(LEVEL_ENV_KEY) : undefined;
   const v = typeof raw === "string" ? raw.trim().toLowerCase() : "";
-  if (v === "off") return "off";
   return LEVELS.indexOf(v) !== -1 ? v : "full";
 }
 
@@ -71,7 +70,7 @@ async function onPonytailCommand(event) {
     if (!arg) {
       return { stdout: "ponytail level: " + getLevel() + "（可选 lite|full|ultra|off）" };
     }
-    if (arg === "off" || LEVELS.indexOf(arg) !== -1) {
+    if (LEVELS.indexOf(arg) !== -1) {
       await Tools.SoftwareSettings.writeEnvironmentVariable(LEVEL_ENV_KEY, arg);
       return { stdout: "ponytail level -> " + arg };
     }
@@ -89,7 +88,7 @@ function registerToolPkg() {
     title: { zh: "Ponytail 档位", en: "Ponytail level" },
     description: { zh: "切换 Ponytail 注入档位或关闭", en: "Switch Ponytail level or turn it off" },
     usage: "/ponytail [lite|full|ultra|off]",
-    args: [{ name: "level", required: false, options: ["lite", "full", "ultra", "off"] }],
+    args: [{ name: "level", required: false, options: LEVELS.slice() }],
     function: onPonytailCommand,
   });
   return true;

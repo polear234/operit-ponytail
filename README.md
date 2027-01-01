@@ -40,9 +40,9 @@
 
 ## 安装
 
-插件面向 Android，`manifest.json` 声明 `supported_platforms: ["android"]`，工具包 ID 为 `com.polear234.operit_ponytail`，版本 `0.1.1`。
+插件面向 Android，`manifest.json` 声明 `supported_platforms: ["android"]`，工具包 ID 为 `com.polear234.operit_ponytail`，版本 `0.1.2`。
 
-1. 打开 [Releases](https://github.com/polear234/operit-ponytail/releases/latest)，下载 `operit-ponytail-0.1.1.toolpkg`。
+1. 打开 [Releases](https://github.com/polear234/operit-ponytail/releases/latest)，下载 `operit-ponytail-0.1.2.toolpkg`。
 2. 在 Operit 中导入并启用这个工具包。
 3. 新建或继续一个会话，插件会在系统提示词组装时注入 Ponytail 规则。
 
@@ -81,17 +81,20 @@ operit-ponytail/
 ├── resources/
 │   └── SKILL.md               # 注入的 Ponytail 规则正文
 ├── LICENSE                    # 随包分发的上游 Ponytail 规则所附的 MIT 许可证
+├── tests/
+│   └── behavior.test.cjs      # 宿主桩行为回归
 └── README.md
 ```
 
-可安装的 `operit-ponytail-0.1.1.toolpkg` 作为 GitHub Release 附件发布，不提交进源码分支。它是 ZIP 格式，包含 `manifest.json`、`main.js`、`resources/SKILL.md`，以及一份包内 `README.md`；三个运行文件与仓库源码一致。
+可安装的 `operit-ponytail-0.1.2.toolpkg` 作为 GitHub Release 附件发布，不提交进源码分支。它是 ZIP 格式，包含 `manifest.json`、`main.js`、`resources/SKILL.md`，以及一份包内 `README.md`；三个运行文件与仓库源码一致。
 
 ## 开发
 
-没有构建步骤，也没有第三方依赖。修改 `main.js` 或 `resources/SKILL.md` 后做一次语法检查：
+没有构建步骤，也没有第三方依赖。修改 `main.js` 或 `resources/SKILL.md` 后做语法检查与宿主桩回归：
 
 ```bash
 node --check main.js
+node tests/behavior.test.cjs
 ```
 
 然后把 `manifest.json`、`main.js`、`resources/SKILL.md` 按同样的相对路径重新打包成 `operit-ponytail-<版本号>.toolpkg`，并作为对应 GitHub Release 的附件发布。如果改动了对外行为或命令，请同步更新 `manifest.json` 的版本号与描述。
