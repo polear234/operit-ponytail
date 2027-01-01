@@ -9,6 +9,7 @@
 
 const MARKER_START = "<<<PONYTAIL_START>>>";
 const MARKER_END = "<<<PONYTAIL_END>>>";
+const PACKAGE_ID = "com.polear234.operit_ponytail";
 const LEVEL_ENV_KEY = "PONYTAIL_LEVEL";
 const LEVELS = ["lite", "full", "ultra", "off"];
 
@@ -71,7 +72,7 @@ async function onPonytailCommand(event) {
       return { stdout: "ponytail level: " + getLevel() + "（可选 lite|full|ultra|off）" };
     }
     if (LEVELS.indexOf(arg) !== -1) {
-      await Tools.SoftwareSettings.writeEnvironmentVariable(LEVEL_ENV_KEY, arg);
+      await Tools.SoftwareSettings.writeEnvironmentVariable(PACKAGE_ID, LEVEL_ENV_KEY, arg);
       return { stdout: "ponytail level -> " + arg };
     }
     return { stderr: "unknown level: " + arg + "（可选 lite|full|ultra|off）" };

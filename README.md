@@ -36,13 +36,13 @@
 | `/ponytail ultra` | 在 `full` 基础上先质疑需求本身，不值得做的部分先提出异议 |
 | `/ponytail off` | 关闭 Ponytail 注入 |
 
-档位保存在 Operit 的软件环境变量 `PONYTAIL_LEVEL` 中。可选值为 `lite`、`full`、`ultra`、`off`；`/ponytail` 命令会写入这个变量，插件的提示词钩子每轮通过 `getEnv("PONYTAIL_LEVEL")` 读取它。
+档位保存在 Operit 的软件环境变量 `PONYTAIL_LEVEL` 中。可选值为 `lite`、`full`、`ultra`、`off`；`/ponytail` 命令按 Operit2 ToolPkg API 2.0.1 的包作用域签名 `writeEnvironmentVariable(PACKAGE_ID, "PONYTAIL_LEVEL", value)` 写入变量，插件的提示词钩子每轮通过 `getEnv("PONYTAIL_LEVEL")` 读取它。
 
 ## 安装
 
-插件面向 Android，`manifest.json` 声明 `supported_platforms: ["android"]`，工具包 ID 为 `com.polear234.operit_ponytail`，版本 `0.1.2`。
+插件面向 Android，`manifest.json` 声明 `supported_platforms: ["android"]`，工具包 ID 为 `com.polear234.operit_ponytail`，版本 `0.1.3`。
 
-1. 打开 [Releases](https://github.com/polear234/operit-ponytail/releases/latest)，下载 `operit-ponytail-0.1.2.toolpkg`。
+1. 打开 [Releases](https://github.com/polear234/operit-ponytail/releases/latest)，下载 `operit-ponytail-0.1.3.toolpkg`。
 2. 在 Operit 中导入并启用这个工具包。
 3. 新建或继续一个会话，插件会在系统提示词组装时注入 Ponytail 规则。
 
@@ -86,7 +86,7 @@ operit-ponytail/
 └── README.md
 ```
 
-可安装的 `operit-ponytail-0.1.2.toolpkg` 作为 GitHub Release 附件发布，不提交进源码分支。它是 ZIP 格式，包含 `manifest.json`、`main.js`、`resources/SKILL.md`，以及一份包内 `README.md`；三个运行文件与仓库源码一致。
+可安装的 `operit-ponytail-0.1.3.toolpkg` 作为 GitHub Release 附件发布，不提交进源码分支。它是 ZIP 格式，包含 `manifest.json`、`main.js`、`resources/SKILL.md`，以及一份包内 `README.md`；三个运行文件与仓库源码一致。
 
 ## 开发
 

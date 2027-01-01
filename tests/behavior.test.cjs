@@ -34,7 +34,9 @@ const context = {
       read: async (file) => ({ content: fs.readFileSync(file, "utf8") }),
     },
     SoftwareSettings: {
-      writeEnvironmentVariable: async (key, value) => {
+      writeEnvironmentVariable: async (packageName, key, value) => {
+        assert.equal(packageName, manifest.toolpkg_id);
+        assert.equal(key, "PONYTAIL_LEVEL");
         env[key] = value;
       },
     },
