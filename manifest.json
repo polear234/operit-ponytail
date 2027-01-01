@@ -1,17 +1,28 @@
 {
   "schema_version": 1,
   "api_version": "2.0.1",
-  "supported_platforms": ["android"],
-  "toolpkg_id": "com.operit.ponytail",
-  "version": "0.1.0",
-  "author": ["operit"],
+  "supported_platforms": [
+    "android"
+  ],
+  "toolpkg_id": "com.polear234.operit_ponytail",
+  "version": "0.1.1",
+  "author": [
+    "polear234"
+  ],
   "main": "main.js",
-  "display_name": { "zh": "Ponytail 常驻注入", "en": "Ponytail" },
+  "display_name": {
+    "zh": "Ponytail 常驻注入",
+    "en": "Ponytail"
+  },
   "description": {
     "zh": "把 Ponytail 懒人资深开发者规则常驻注入系统提示词，/ponytail 切档",
     "en": "Injects the Ponytail lazy-senior-dev rules into the system prompt; /ponytail switches level"
   },
   "resources": [
-    { "key": "skill_md", "path": "resources/SKILL.md", "mime": "text/markdown" }
+    {
+      "key": "skill_md",
+      "path": "resources/SKILL.md",
+      "mime": "text/markdown"
+    }
   ]
 }
